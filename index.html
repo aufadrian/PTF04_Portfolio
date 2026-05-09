@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — PTF04</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;1,9..144,200;1,9..144,300&family=DM+Mono:wght@300;400&family=Geist:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── GRUVBOX DARK ── */
+    :root {
+      --bg:         #282828;   /* bg */
+      --bg-h:       #1d2021;   /* bg0_h — darkest */
+      --bg0:        #282828;
+      --bg1:        #3c3836;
+      --bg2:        #504945;
+      --bg3:        #665c54;
+      --bg4:        #7c6f64;
+
+      --fg:         #ebdbb2;   /* fg */
+      --fg1:        #ebdbb2;
+      --fg2:        #d5c4a1;
+      --fg3:        #bdae93;
+      --fg4:        #a89984;
+
+      --red:        #cc241d;
+      --red-b:      #fb4934;
+      --green:      #98971a;
+      --green-b:    #b8bb26;
+      --yellow:     #d79921;
+      --yellow-b:   #fabd2f;
+      --blue:       #458588;
+      --blue-b:     #83a598;
+      --purple:     #b16286;
+      --purple-b:   #d3869b;
+      --aqua:       #689d6a;
+      --aqua-b:     #8ec07c;
+      --orange:     #d65d0e;
+      --orange-b:   #fe8019;
+      --gray:       #928374;
+
+      /* Semantic aliases */
+      --accent:     var(--yellow-b);   /* #fabd2f — primary accent */
+      --accent-dim: var(--yellow);     /* #d79921 — dimmer accent */
+      --link:       var(--blue-b);     /* #83a598 */
+      --ok:         var(--aqua-b);     /* #8ec07c */
+      --warn:       var(--orange-b);   /* #fe8019 */
+      --muted:      var(--fg4);        /* #a89984 */
+      --border:     var(--bg2);        /* #504945 */
+      --border-lit: var(--bg3);        /* #665c54 */
+
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-mono:    'DM Mono', monospace;
+      --font-body:    'Geist', sans-serif;
+      --max: 1100px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-h);
+      color: var(--fg2);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem clamp(1.5rem, 5vw, 3.5rem);
+      background: rgba(29,32,33,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+    nav.scrolled { border-bottom-color: var(--border); }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--fg);
+      letter-spacing: -0.01em;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 3.5rem);
+    }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding-top: 4.5rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-h);
+    }
+
+    /* Warm orb glows — gruvbox palette */
+    .hero-bg {
+      position: absolute; inset: 0;
+      pointer-events: none; z-index: 0;
+    }
+    .hero-bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+    }
+    .orb-1 {
+      width: 540px; height: 400px;
+      background: radial-gradient(ellipse, rgba(215,153,33,0.18) 0%, transparent 70%);
+      top: -60px; right: -60px;
+    }
+    .orb-2 {
+      width: 380px; height: 380px;
+      background: radial-gradient(ellipse, rgba(69,133,136,0.12) 0%, transparent 70%);
+      bottom: 100px; left: -40px;
+    }
+    .orb-3 {
+      width: 260px; height: 260px;
+      background: radial-gradient(ellipse, rgba(142,192,124,0.08) 0%, transparent 70%);
+      top: 40%; left: 38%;
+    }
+
+    /* Row 1 — top bar */
+    .hero-topbar {
+      position: relative; z-index: 1;
+      padding: 2rem clamp(1.5rem, 5vw, 3.5rem) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      animation: fadeUp 0.5s 0.1s forwards;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border-lit);
+      background: var(--bg1);
+      padding: 0.28rem 0.8rem;
+      border-radius: 2px;
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--ok);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.35; transform: scale(0.75); }
+    }
+    .hero-school {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.14em;
+      color: var(--bg4);
+      text-transform: uppercase;
+    }
+
+    /* Row 2 — name + intro centered */
+    .hero-center {
+      position: relative; z-index: 1;
+      display: flex;
+      align-items: center;
+      padding: 0 clamp(1.5rem, 5vw, 3.5rem);
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-dim);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.5s 0.2s forwards;
+    }
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 11vw, 9rem);
+      line-height: 0.92;
+      font-weight: 200;
+      color: var(--fg);
+      letter-spacing: -0.04em;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.3s forwards;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-intro {
+      max-width: 560px;
+      font-size: 1.0625rem;
+      color: var(--fg3);
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.45s forwards;
+    }
+
+    /* Row 3 — bottom strip */
+    .hero-bottom {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 1.75rem clamp(1.5rem, 5vw, 3.5rem);
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.6s forwards;
+    }
+    .hero-scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+    .hero-scroll-hint:hover { color: var(--accent); }
+    .scroll-arrow {
+      width: 28px; height: 1px;
+      background: var(--border-lit);
+      position: relative;
+      flex-shrink: 0;
+      transition: width 0.3s, background 0.2s;
+    }
+    .hero-scroll-hint:hover .scroll-arrow { width: 44px; background: var(--accent); }
+    .scroll-arrow::after {
+      content: '';
+      position: absolute;
+      right: -1px; top: -3px;
+      width: 6px; height: 6px;
+      border-right: 1px solid var(--border-lit);
+      border-bottom: 1px solid var(--border-lit);
+      transform: rotate(-45deg);
+      transition: border-color 0.2s;
+    }
+    .hero-scroll-hint:hover .scroll-arrow::after {
+      border-color: var(--accent);
+    }
+    .hero-meta {
+      display: flex;
+      gap: 3rem;
+    }
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      text-align: right;
+    }
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bg4);
+    }
+    .meta-value {
+      font-size: 0.8rem;
+      color: var(--fg2);
+      font-weight: 400;
+    }
+
+    /* ── PROJECTS ── */
+    #projects {
+      padding: clamp(4rem, 8vw, 7rem) 0;
+      background: var(--bg-h);
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 2.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 200;
+      color: var(--fg);
+      letter-spacing: -0.025em;
+    }
+    .section-count {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--bg4);
+    }
+
+    .project-list { display: flex; flex-direction: column; }
+    .project-card {
+      display: grid;
+      grid-template-columns: 3rem 1fr 1fr auto;
+      gap: 0 2rem;
+      align-items: center;
+      padding: 1.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      border-radius: 4px;
+      margin: 0 -1rem;
+      transition: background 0.18s;
+      cursor: pointer;
+    }
+    .project-card:hover { background: var(--bg1); }
+    .project-card:hover .card-num   { color: var(--accent); }
+    .project-card:hover .card-arrow { color: var(--accent); transform: translate(3px,-3px); }
+
+    .card-num {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--border-lit);
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .card-info { display: flex; flex-direction: column; gap: 0.2rem; }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: var(--fg);
+      letter-spacing: -0.01em;
+    }
+    .card-subtitle { font-size: 0.8rem; color: var(--muted); }
+
+    .card-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.55rem;
+      border-radius: 2px;
+    }
+    .tag-yellow { color: var(--yellow);  border: 1px solid rgba(215,153,33,0.3);  background: rgba(215,153,33,0.07); }
+    .tag-blue   { color: var(--blue-b);  border: 1px solid rgba(131,165,152,0.3); background: rgba(131,165,152,0.07); }
+    .tag-aqua   { color: var(--aqua-b);  border: 1px solid rgba(142,192,124,0.3); background: rgba(142,192,124,0.07); }
+    .tag-orange { color: var(--orange-b);border: 1px solid rgba(254,128,25,0.3);  background: rgba(254,128,25,0.07); }
+    .tag-purple { color: var(--purple-b);border: 1px solid rgba(211,134,155,0.3); background: rgba(211,134,155,0.07); }
+    .tag-green  { color: var(--green-b); border: 1px solid rgba(184,187,38,0.3);  background: rgba(184,187,38,0.07); }
+
+    .card-arrow {
+      font-size: 1.1rem;
+      color: var(--border-lit);
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      background: var(--bg0);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-text {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--bg4);
+      letter-spacing: 0.08em;
+    }
+    .footer-btn {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: none; border: none;
+      cursor: pointer;
+      transition: color 0.2s;
+      padding: 0;
+    }
+    .footer-btn:hover { color: var(--accent); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .project-card { grid-template-columns: 2.5rem 1fr auto; }
+      .card-tags { display: none; }
+      .hero-meta { gap: 1.5rem; }
+      .hero-bottom { grid-template-columns: 1fr; }
+      .hero-meta { justify-content: flex-start; }
+      .hero-meta-item { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <span class="nav-logo">PTF04<span> Portfolio</span></span>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#projects">Projects</a></li>
+    </ul>
+  </nav>
+
+  <section id="home">
+    <div class="hero-bg">
+      <div class="hero-bg-orb orb-1"></div>
+      <div class="hero-bg-orb orb-2"></div>
+      <div class="hero-bg-orb orb-3"></div>
+    </div>
+
+    <div class="hero-topbar">
+      <span class="hero-badge">
+        <span class="badge-dot"></span>
+        PTF04 — AY 2025–2026
+      </span>
+      <span class="hero-school">AUF College of Computer Studies</span>
+    </div>
+
+    <div class="hero-center">
+      <div>
+        <p class="hero-eyebrow">PTF04 — Professional Track 4</p>
+        <h1 class="hero-name">Adrian Jared<br><em>Sido</em></h1>
+        <p class="hero-intro">
+          Welcome to my digital portfolio. I present to you my projects I made
+          from the PTF04 course.
+        </p>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <button class="hero-scroll-hint" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">
+        <span class="scroll-arrow"></span>
+        View projects
+      </button>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="meta-label">Program</span>
+          <span class="meta-value">BS Computer Science</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="meta-label">Institution</span>
+          <span class="meta-value">Angeles University Foundation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <h2>Selected Projects</h2>
+        <span class="section-count">3 projects</span>
+      </div>
+
+      <div class="project-list">
+
+        <a href="projects/project-01.html" class="project-card">
+          <span class="card-num">01</span>
+          <div class="card-info">
+            <span class="card-title">Linear Regression Using Neural Network - Plant Growth</span>
+            <span class="card-subtitle">Finding insights on the relationship between temperature and plant growth</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag tag-yellow">Python</span>
+            <span class="tag tag-orange">NumPy</span>
+            <span class="tag tag-blue">Matplotlib</span>
+            <span class="tag tag-aqua">scikit-learn</span>
+          </div>
+          <span class="card-arrow">&#8599;</span>
+        </a>
+
+        <a href="projects/project-02.html" class="project-card">
+          <span class="card-num">02</span>
+          <div class="card-info">
+            <span class="card-title">Iris Classifier</span>
+            <span class="card-subtitle">App deployment for a classifier using anvil</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag tag-yellow">Python</span>
+            <span class="tag tag-blue">Matplotlib</span>
+            <span class="tag tag-aqua">scikit-learn</span>
+            <span class="tag tag-purple">Anvil</span>
+          </div>
+          <span class="card-arrow">&#8599;</span>
+        </a>
+
+        <a href="projects/project-03.html" class="project-card">
+          <span class="card-num">03</span>
+          <div class="card-info">
+            <span class="card-title">Iris Classification Model Selection</span>
+            <span class="card-subtitle">Using Neural Network to classify iris dataset</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag tag-yellow">Python</span>
+            <span class="tag tag-blue">Matplotlib</span>
+            <span class="tag tag-aqua">scikit-learn</span>
+          </div>
+          <span class="card-arrow">&#8599;</span>
+        </a>
+
+         <a href="projects/project-04.html" class="project-card">
+          <span class="card-num">04</span>
+          <div class="card-info">
+            <span class="card-title">Boston House Price Prediction Model Deployment Using Streamlit</span>
+            <span class="card-subtitle">Model deployment of housing prices prediction model with Streamlit</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag tag-yellow">Python</span>
+            <span class="tag tag-blue">Matplotlib</span>
+            <span class="tag tag-aqua">scikit-learn</span>
+            <span class="tag tag-purple">Pandas</span>
+            <span class="tag tag-orange">Seaborn</span>
+            <span class="tag tag-green">Streamlit</span>
+            <span class="tag tag-yellow">Keras</span>
+          </div>
+          <span class="card-arrow">&#8599;</span>
+        </a>
+
+         <a href="projects/project-05.html" class="project-card">
+          <span class="card-num">05</span>
+          <div class="card-info">
+            <span class="card-title">Boston House Prediction</span>
+            <span class="card-subtitle">Predicting house prices with neural networks</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag tag-yellow">Python</span>
+            <span class="tag tag-blue">Matplotlib</span>
+            <span class="tag tag-aqua">scikit-learn</span>
+            <span class="tag tag-purple">Pandas</span>
+            <span class="tag tag-orange">Seaborn</span>
+            <span class="tag tag-green">Anvil</span>
+            <span class="tag tag-yellow">Keras</span>
+          </div>
+          <span class="card-arrow">&#8599;</span>
+        </a>
+
+         <a href="projects/project-06.html" class="project-card">
+          <span class="card-num">06</span>
+          <div class="card-info">
+            <span class="card-title">CIFAR-10 Image Classification</span>
+            <span class="card-subtitle">Using CNN to clasify images from CIFAR-10 dataset</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag tag-yellow">Python</span>
+            <span class="tag tag-blue">Matplotlib</span>
+            <span class="tag tag-aqua">Tensorflow</span>
+            <span class="tag tag-purple">Pandas</span>
+            <span class="tag tag-orange">NumPy</span>
+            <span class="tag tag-green">Pillow</span>
+            <span class="tag tag-yellow">Keras</span>
+          </div>
+          <span class="card-arrow">&#8599;</span>
+        </a>
+
+         <a href="projects/project-07.html" class="project-card">
+          <span class="card-num">07</span>
+          <div class="card-info">
+            <span class="card-title">Dogs vs. Cats Classifier</span>
+            <span class="card-subtitle">Classifier for dogs and cats deployed with Flask</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag tag-yellow">Python</span>
+            <span class="tag tag-blue">Flask</span>
+            <span class="tag tag-aqua">Tensorflow</span>
+            <span class="tag tag-purple">Pandas</span>
+            <span class="tag tag-orange">NumPy</span>
+            <span class="tag tag-green">Pillow</span>
+            <span class="tag tag-yellow">Keras</span>
+            <span class="tag tag-blue">TFLite</span>
+          </div>
+          <span class="card-arrow">&#8599;</span>
+        </a>
+
+         <a href="projects/project-08.html" class="project-card">
+          <span class="card-num">08</span>
+          <div class="card-info">
+            <span class="card-title">Facemesh Filter Cameras</span>
+            <span class="card-subtitle">Face filter app using Facemesh Technology/span>
+          </div>
+          <div class="card-tags">
+            <span class="tag tag-yellow">MIT App Inventor</span>
+            <span class="tag tag-blue">Facemesh Technology</span>
+            <span class="tag tag-aqua">Block-based Programming</span>
+          </div>
+          <span class="card-arrow">&#8599;</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-text">PTF04 — Professional Track 4 &nbsp;/&nbsp; Angeles University Foundation</span>
+        <button class="footer-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+  </script>
+</body>
+</html>

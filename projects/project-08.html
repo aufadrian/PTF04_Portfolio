@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 04 — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;1,9..144,200;1,9..144,300&family=DM+Mono:wght@300;400&family=Geist:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── GRUVBOX DARK ── */
+    :root {
+      --bg:         #282828;
+      --bg-h:       #1d2021;
+      --bg0:        #282828;
+      --bg1:        #3c3836;
+      --bg2:        #504945;
+      --bg3:        #665c54;
+      --bg4:        #7c6f64;
+
+      --fg:         #ebdbb2;
+      --fg2:        #d5c4a1;
+      --fg3:        #bdae93;
+      --fg4:        #a89984;
+
+      --yellow:     #d79921;
+      --yellow-b:   #fabd2f;
+      --blue:       #458588;
+      --blue-b:     #83a598;
+      --aqua:       #689d6a;
+      --aqua-b:     #8ec07c;
+      --orange:     #d65d0e;
+      --orange-b:   #fe8019;
+      --purple-b:   #d3869b;
+      --green-b:    #b8bb26;
+      --red-b:      #fb4934;
+      --gray:       #928374;
+
+      --accent:     var(--yellow-b);
+      --accent-dim: var(--yellow);
+      --ok:         var(--aqua-b);
+      --muted:      var(--fg4);
+      --border:     var(--bg2);
+      --border-lit: var(--bg3);
+
+      --code-bg:    #1d2021;
+      --code-hdr:   #282828;
+
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-mono:    'DM Mono', monospace;
+      --font-body:    'Geist', sans-serif;
+      --max: 1100px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-h);
+      color: var(--fg2);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem clamp(1.5rem, 5vw, 3.5rem);
+      background: rgba(29,32,33,0.93);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--fg);
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-back {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--accent); }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 3.5rem);
+    }
+
+    /* ── PROJECT HEADER ── */
+    .project-header {
+      padding-top: 7rem;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .project-header::before {
+      content: '';
+      position: absolute;
+      top: 2rem; right: -6rem;
+      width: 500px; height: 360px;
+      background: radial-gradient(ellipse, rgba(215,153,33,0.13) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .project-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-dim);
+      margin-bottom: 1.25rem;
+    }
+    .project-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 200;
+      color: var(--fg);
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      margin-bottom: 1.75rem;
+    }
+    .project-title em { font-style: italic; color: var(--accent); }
+    .project-description {
+      max-width: 680px;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--fg3);
+      margin-bottom: 3rem;
+    }
+
+    /* Tech stack */
+    .tech-stack { display: flex; flex-wrap: wrap; }
+    .tech-item {
+      padding: 0.75rem 2rem 0.75rem 0;
+      margin-right: 2rem;
+      border-right: 1px solid var(--border);
+    }
+    .tech-item:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+    .tech-label {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bg4);
+      margin-bottom: 0.2rem;
+    }
+    .tech-value {
+      font-size: 0.875rem;
+      color: var(--fg);
+    }
+
+    /* ── SECTIONS ── */
+    .proj-section {
+      padding: 3.5rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-dim);
+      margin-bottom: 2.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── B. FEATURES ── */
+    .features-list { display: flex; flex-direction: column; }
+    .feature-item {
+      display: grid;
+      grid-template-columns: 1.25rem 1fr;
+      gap: 1.25rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .feature-item:first-child { border-top: 1px solid var(--border); }
+    .feature-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 0.6rem;
+      justify-self: center;
+    }
+    .feature-name {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--fg);
+      margin-bottom: 0.3rem;
+    }
+    .feature-desc {
+      font-size: 0.9rem;
+      color: var(--fg3);
+      line-height: 1.75;
+    }
+
+    /* ── C. CODE ── */
+    .code-block { margin-bottom: 2.75rem; }
+    .code-block:last-child { margin-bottom: 0; }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--code-hdr);
+      padding: 0.6rem 1.1rem;
+      border-radius: 5px 5px 0 0;
+      border: 1px solid var(--border);
+      border-bottom: none;
+    }
+    .code-filename {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-dim);
+    }
+    pre {
+      background: var(--code-bg);
+      padding: 1.5rem 1.25rem;
+      overflow-x: auto;
+      border-radius: 0 0 5px 5px;
+      border: 1px solid var(--border);
+      border-top: none;
+    }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.85;
+      color: var(--fg3);
+    }
+    .code-desc {
+      margin-top: 1rem;
+      padding-left: 1.25rem;
+      border-left: 2px solid var(--accent-dim);
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 660px;
+    }
+
+    /* ── D. SCREENSHOTS ── */
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .screenshot-item {
+      aspect-ratio: 16 / 10;
+      background: var(--bg1);
+      border: 1px dashed var(--border-lit);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .screenshot-item img { width: 100%; height: 100%; object-fit: cover; }
+    .ph-text {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--border-lit);
+    }
+
+    /* ── F. CHALLENGES ── */
+    .challenges-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .challenge-item {
+      max-width: 760px;
+      background: var(--bg1);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .ch-row {
+      padding: 1.25rem 1.75rem;
+    }
+    .ch-row + .ch-row {
+      border-top: 1px solid var(--border);
+    }
+    .ch-label {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+    .ch-label-challenge { color: var(--red-b); }
+    .ch-label-solution  { color: var(--ok); }
+    .ch-text {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--fg3);
+    }
+
+    /* ── G. REFLECTION ── */
+    .reflection { max-width: 720px; }
+    .reflection-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-style: italic;
+      font-weight: 200;
+      color: var(--fg);
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      padding: 1.5rem 2rem;
+      border-left: 3px solid var(--accent);
+      background: rgba(215,153,33,0.08);
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 2rem;
+    }
+    .reflection p {
+      font-size: 0.9375rem;
+      line-height: 1.9;
+      color: var(--fg3);
+    }
+    .reflection p + p { margin-top: 1.25rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      background: var(--bg0);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-text {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--bg4);
+      letter-spacing: 0.08em;
+    }
+    .footer-btn {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: none; border: none;
+      cursor: pointer;
+      transition: color 0.2s;
+      padding: 0;
+    }
+    .footer-btn:hover { color: var(--accent); }
+
+    @media (max-width: 640px) {
+      .tech-stack { flex-direction: column; }
+      .tech-item { border-right: none; border-bottom: 1px solid var(--border); padding: 0.6rem 0; margin-right: 0; }
+      .tech-item:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo">PTF04<span> Portfolio</span></span>
+    <a href="../index.html" class="nav-back">&#8592; All Projects</a>
+  </nav>
+
+  <main>
+    <div class="container">
+
+      <!-- A. PROJECT OVERVIEW -->
+      <div class="project-header">
+        <p class="project-eyebrow">Project 08 &nbsp;/&nbsp; PTF04</p>
+        <h1 class="project-title">Facemesh Filter<br><em>Camera</em></h1>
+        <p class="project-description">
+          Creating a snapchat like filter from MIT App Inventor using the Facemesh Technology we were taught how it works and the
+          process for building it. It gave us instructions for improving the app and overview of the Facemesh Technology.
+        </p>
+
+        <!-- E. TOOLS & TECHNOLOGIES -->
+        <div class="tech-stack">
+          <div class="tech-item">
+            <p class="tech-label">Language</p>
+            <p class="tech-value">App Inventor's Block-based Progamming</p>
+          </div>
+          <div class="tech-item">
+            <p class="tech-label">Libraries</p>
+            <p class="tech-value">Facemesh</p>
+          </div>
+          <div class="tech-item">
+            <p class="tech-label">Platform</p>
+            <p class="tech-value">MIT App Inventor</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- B. KEY FEATURES -->
+      <div class="proj-section">
+        <p class="section-label">B &mdash; Key Features</p>
+        <div class="features-list">
+
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <div>
+              <p class="feature-name">Facemapping with Facemesh</p>
+            </div>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <div>
+              <p class="feature-name">Low Code Programming</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <div>
+              <p class="feature-name">Live Dynamic Mapping</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- C. IMPORTANT CODE BLOCKS -->
+      <div class="proj-section">
+        <p class="section-label">C &mdash; Important Code Blocks</p>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-filename">model.py</span>
+            <span class="code-lang">Python</span>
+          </div>
+          <pre><code>to placeImage ( img, facePoint )
+      call ImageSprite.MoveTo
+        for component : get img
+        x             : select list item [ get facePoint ] at index 1
+        y             : select list item [ get facePoint ] at index 2</code></pre>
+          <p class="code-desc">
+            This block was used for positioning the X and Y coordinates of the filter which is constantly runs in the background.
+          </p>
+        </div>
+      </div>
+
+      <!-- D. SCREENSHOTS / VISUALS -->
+      <div class="proj-section">
+        <p class="section-label">D &mdash; Screenshots / Visuals</p>
+        <div class="screenshots-grid">
+          <div class="screenshot-item">
+            <!-- Replace inner content with <img src="..." alt="..." /> when ready -->
+            <span class="ph-text"><img src="../images/p8.png"/></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- F. CHALLENGES & SOLUTIONS -->
+      <div class="proj-section">
+        <p class="section-label">F &mdash; Challenges &amp; Solutions</p>
+        <div class="challenges-list">
+
+          <div class="challenge-item">
+            <div class="ch-row">
+              <p class="ch-label ch-label-challenge">Challenge</p>
+              <p class="ch-text">Block-based logic confusion</p>
+            </div>
+            <div class="ch-row">
+              <p class="ch-label ch-label-solution">Solution</p>
+              <p class="ch-text">Despite being low code I sometime find myself confusing which logic belong to which category there are some logic blocks that only belongs to the variable itself.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- G. LEARNING REFLECTION -->
+      <div class="proj-section">
+        <p class="section-label">G &mdash; Learning Reflection</p>
+        <div class="reflection">
+          <p>
+            This is more close to real life application of AI/ML since it uses live camera for its output. Despite the code being a face filter, it
+            opens up more posibilities for its usage such as road traffic monitor, cctv weapon detection and etc.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-text">PTF04 — Professional Track 4 &nbsp;/&nbsp; Angeles University Foundation</span>
+        <button class="footer-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</button>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
